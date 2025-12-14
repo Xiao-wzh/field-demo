@@ -92,10 +92,10 @@ basekit.addField({
       key: 'bucket',
       label: t('bucketLabel'),
       component: FieldComponent.Input,
-      props: { placeholder: '示例：sexyspecies-ai-image' },
-      validator: { required: true },
+      props: { placeholder: '示例：sexyspecies-ai-image（留空默认同名）' },
+      validator: { required: false },
       tooltips: [
-        { type: 'text', content: '填写你的 TOS 桶名。上线不建议硬编码。' },
+        { type: 'text', content: '填写你的 TOS 桶名。留空默认使用 sexyspecies-ai-image。上线不建议硬编码。' },
       ],
     },
     {
@@ -147,7 +147,7 @@ basekit.addField({
     const attachment = Array.isArray(formItemParams?.source) ? formItemParams.source[0] : undefined;
     const imageUrl = attachment?.tmp_url;
     const region = formItemParams?.region?.value || 'cn-beijing';
-    const bucket = (formItemParams as any)?.bucket as string;
+    const bucket = ((formItemParams as any)?.bucket as string) || 'sexyspecies-ai-image';
     const ak = (formItemParams as any)?.ak as string;
     const sk = (formItemParams as any)?.sk as string;
 
